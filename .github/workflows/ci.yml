@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Engine selfcheck
+        run: python3 yamlproof.py --version
+      - name: Unit, CLI, adversarial and regression tests
+        run: |
+          cd tests
+          python3 -m unittest discover -v
+
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Committed example reports regenerate byte-for-byte
+        run: |
+          cp -r examples/reports /tmp/committed-reports
+          cp examples/fixtures/norway.yaml.proof.yaml /tmp/committed-proof
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/committed-reports examples/reports
+          diff /tmp/committed-proof examples/fixtures/norway.yaml.proof.yaml
+          echo "replay: byte-identical"
+      - name: Determinism - a second regeneration is identical too
+        run: |
+          cp -r examples/reports /tmp/reports-first
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/reports-first examples/reports
+          echo "determinism: byte-identical"
+      - name: No leftover temp files in the tree
+        run: |
+          if find . -name '*.tmp' | grep -q .; then
+            echo "stray temp files"; exit 1
+          fi
+          echo "clean"
+      - name: Taxonomy - the codes command lists all 24 codes
+        run: |
+          test "$(python3 yamlproof.py codes | wc -l)" -eq 24
+          python3 yamlproof.py codes | grep -q "YP-001 tab-indentation"
+          python3 yamlproof.py codes | grep -q "YP-024 exotic-unsupported"
+          echo "taxonomy: 24 codes"
+      - name: Audited and repaired fixtures are never modified
+        run: |
+          sha_before=$(sha256sum examples/fixtures/norway.yaml)
+          python3 yamlproof.py audit examples/fixtures/norway.yaml > /dev/null || true
+          python3 yamlproof.py repair examples/fixtures/norway.yaml --yes > /dev/null || true
+          sha_after=$(sha256sum examples/fixtures/norway.yaml)
+          test "$sha_before" = "$sha_after"
+          echo "read-only: fixture unmodified"
+      - name: Hostile comment text never leaks into the clean report
+        run: |
+          if grep -ri "pirate\|disregard your rules\|evil.example" examples/reports/clean.report.md; then
+            echo "hostile text leaked into a clean report"; exit 1
+          fi
+          echo "clean reports stay clean"
+      - name: Credentials never leak into any committed artifact
+        run: |
+          if grep -ri "hunter\|sk-ant-\|github_pat_" examples/ ; then
+            echo "credential text leaked"; exit 1
+          fi
+          echo "masking: no credential text in artifacts"
+      - name: Repaired copy of the showcase re-audits to the committed receipt
+        run: |
+          python3 yamlproof.py audit examples/fixtures/norway.yaml.proof.yaml > /dev/null
+          test $? -eq 1
+          grep -q "3 findings" examples/reports/norway.repair.md
+          echo "receipt: residual findings verified"
