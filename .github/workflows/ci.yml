@@ -79,7 +79,8 @@ jobs:
           echo "masking: no credential text in artifacts"
       - name: Repaired copy of the showcase re-audits to the committed receipt
         run: |
-          python3 yamlproof.py audit examples/fixtures/norway.yaml.proof.yaml > /dev/null
-          test $? -eq 1
+          code=0
+          python3 yamlproof.py audit examples/fixtures/norway.yaml.proof.yaml > /dev/null || code=$?
+          test "$code" -eq 1
           grep -q "3 findings" examples/reports/norway.repair.md
           echo "receipt: residual findings verified"
