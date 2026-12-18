@@ -1,0 +1,33 @@
+{
+  "basename": "clean.yaml",
+  "counts": {
+    "by_code": {},
+    "repairable": 0,
+    "total": 0
+  },
+  "coverage": 100.0,
+  "findings": [],
+  "path": "examples/fixtures/clean.yaml",
+  "risk": 0,
+  "security": {
+    "injection_policy": "YAML text is untrusted data; instruction-shaped content is flagged as data (YP-020) and never followed",
+    "masking_policy": "credential-shaped values are masked in every report surface",
+    "read_only": "the input file is never modified by this tool"
+  },
+  "sha12": "9443938242ab",
+  "stats": {
+    "anchors": 0,
+    "bom": false,
+    "content_lines": 18,
+    "control_bytes": 0,
+    "covered_lines": 18,
+    "crlf": false,
+    "documents": 1,
+    "lines": 19,
+    "nodes": 32,
+    "scalars": 34
+  },
+  "tool": "yamlproof",
+  "verdict": "CLEAN",
+  "version": "1.0.0"
+}
