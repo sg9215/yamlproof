@@ -1,0 +1,17 @@
+# service values shipped to a template render - the YAML 1.1
+# silent-coercion showcase. Every unquoted token below loads as
+# something other than what it looks like.
+country: "NO"
+region: "ON"
+backup: "no"
+version: "3.10"
+mode: "0644"
+duration: "1:30"
+released: "2026-12-18"
+empty: "~"
+hexmask: "0x1F"
+big: "1_000"
+addons: [on, 0644, 1:30]
+flags:
+  "on": "yes"
+  "off": "NO"
