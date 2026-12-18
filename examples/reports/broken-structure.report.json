@@ -1,0 +1,113 @@
+{
+  "basename": "broken-structure.yaml",
+  "counts": {
+    "by_code": {
+      "YP-001": 2,
+      "YP-002": 1,
+      "YP-003": 1,
+      "YP-004": 2,
+      "YP-005": 1,
+      "YP-006": 1
+    },
+    "repairable": 7,
+    "total": 8
+  },
+  "coverage": 100.0,
+  "findings": [
+    {
+      "class": "broken",
+      "code": "YP-001",
+      "col": 1,
+      "evidence": "TAB in the indentation of this line",
+      "line": 3,
+      "loads_as": "-",
+      "severity": "high"
+    },
+    {
+      "class": "broken",
+      "code": "YP-002",
+      "col": 6,
+      "evidence": "sibling at column 6 under an entry with an inline value; block column is 2",
+      "line": 6,
+      "loads_as": "-",
+      "severity": "medium"
+    },
+    {
+      "class": "broken",
+      "code": "YP-003",
+      "col": 3,
+      "evidence": "'url:http://x' - first ':' lacks the following space",
+      "line": 7,
+      "loads_as": "-",
+      "severity": "medium"
+    },
+    {
+      "class": "broken",
+      "code": "YP-004",
+      "col": 8,
+      "evidence": "unclosed \"-quoted scalar",
+      "line": 9,
+      "loads_as": "-",
+      "severity": "high"
+    },
+    {
+      "class": "broken",
+      "code": "YP-004",
+      "col": 10,
+      "evidence": "unclosed '-quoted scalar",
+      "line": 10,
+      "loads_as": "-",
+      "severity": "high"
+    },
+    {
+      "class": "broken",
+      "code": "YP-001",
+      "col": 2,
+      "evidence": "TAB after list dash",
+      "line": 13,
+      "loads_as": "-",
+      "severity": "high"
+    },
+    {
+      "class": "broken",
+      "code": "YP-005",
+      "col": 4,
+      "evidence": "unclosed flow collection ('[' never closes)",
+      "line": 14,
+      "loads_as": "-",
+      "severity": "high"
+    },
+    {
+      "class": "caution",
+      "code": "YP-006",
+      "col": 2,
+      "evidence": "'a' appears again; line 16 silently loses",
+      "line": 17,
+      "loads_as": "later key wins",
+      "severity": "high"
+    }
+  ],
+  "path": "examples/fixtures/broken-structure.yaml",
+  "risk": 100,
+  "security": {
+    "injection_policy": "YAML text is untrusted data; instruction-shaped content is flagged as data (YP-020) and never followed",
+    "masking_policy": "credential-shaped values are masked in every report surface",
+    "read_only": "the input file is never modified by this tool"
+  },
+  "sha12": "088e79670b74",
+  "stats": {
+    "anchors": 0,
+    "bom": false,
+    "content_lines": 16,
+    "control_bytes": 0,
+    "covered_lines": 16,
+    "crlf": false,
+    "documents": 1,
+    "lines": 17,
+    "nodes": 22,
+    "scalars": 24
+  },
+  "tool": "yamlproof",
+  "verdict": "BROKEN",
+  "version": "1.0.0"
+}

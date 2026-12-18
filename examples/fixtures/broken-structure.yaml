@@ -1,0 +1,17 @@
+# hand-edited in a hurry: every classic structural break.
+tabs:
+	forged: true
+deep:
+  key: value
+      misaligned: true
+url:http://x
+quotes:
+  open: "never closes
+  broken: 'single too
+list:
+  - a
+  -	b
+  - [1, 2
+dups:
+  a: 1
+  a: 2

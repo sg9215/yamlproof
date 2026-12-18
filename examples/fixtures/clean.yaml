@@ -1,0 +1,19 @@
+# clean.yaml - a real-world values file that loads exactly as it reads.
+name: checkout-service
+count: 42
+version: "3.10"
+country: "NO"
+mode: "0644"
+released: "2026-12-18"
+replicas: 3
+timeout: 30s
+database:
+  host: db.internal
+  port: 5432
+  ssl: true
+features:
+  - name: cart
+    enabled: true
+  - name: search
+    enabled: false
+image: "registry/checkout:v1.2.3"

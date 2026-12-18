@@ -1,0 +1,195 @@
+{
+  "basename": "norway.yaml",
+  "counts": {
+    "by_code": {
+      "YP-010": 8,
+      "YP-011": 1,
+      "YP-012": 2,
+      "YP-013": 2,
+      "YP-014": 1,
+      "YP-015": 1,
+      "YP-017": 2
+    },
+    "repairable": 17,
+    "total": 17
+  },
+  "coverage": 100.0,
+  "findings": [
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 9,
+      "evidence": "'NO' (value)",
+      "line": 4,
+      "loads_as": "bool False",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 8,
+      "evidence": "'ON' (value)",
+      "line": 5,
+      "loads_as": "bool True",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 8,
+      "evidence": "'no' (value)",
+      "line": 6,
+      "loads_as": "bool False",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-011",
+      "col": 9,
+      "evidence": "'3.10' (value)",
+      "line": 7,
+      "loads_as": "float 3.1",
+      "severity": "high"
+    },
+    {
+      "class": "caution",
+      "code": "YP-012",
+      "col": 6,
+      "evidence": "'0644' (value)",
+      "line": 8,
+      "loads_as": "int 420",
+      "severity": "high"
+    },
+    {
+      "class": "caution",
+      "code": "YP-013",
+      "col": 10,
+      "evidence": "'1:30' (value)",
+      "line": 9,
+      "loads_as": "int 90",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-014",
+      "col": 10,
+      "evidence": "'2026-12-18' (value)",
+      "line": 10,
+      "loads_as": "date 2026-12-18",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-015",
+      "col": 7,
+      "evidence": "'~' (value)",
+      "line": 11,
+      "loads_as": "None",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-017",
+      "col": 9,
+      "evidence": "'0x1F' (value)",
+      "line": 12,
+      "loads_as": "int 31",
+      "severity": "info"
+    },
+    {
+      "class": "caution",
+      "code": "YP-017",
+      "col": 5,
+      "evidence": "'1_000' (value)",
+      "line": 13,
+      "loads_as": "int 1000",
+      "severity": "info"
+    },
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 8,
+      "evidence": "'on' (item)",
+      "line": 14,
+      "loads_as": "bool True",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-012",
+      "col": 8,
+      "evidence": "'0644' (item)",
+      "line": 14,
+      "loads_as": "int 420",
+      "severity": "high"
+    },
+    {
+      "class": "caution",
+      "code": "YP-013",
+      "col": 8,
+      "evidence": "'1:30' (item)",
+      "line": 14,
+      "loads_as": "int 90",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 2,
+      "evidence": "'on' (key)",
+      "line": 16,
+      "loads_as": "bool True",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 6,
+      "evidence": "'yes' (value)",
+      "line": 16,
+      "loads_as": "bool True",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 2,
+      "evidence": "'off' (key)",
+      "line": 17,
+      "loads_as": "bool False",
+      "severity": "medium"
+    },
+    {
+      "class": "caution",
+      "code": "YP-010",
+      "col": 7,
+      "evidence": "'NO' (value)",
+      "line": 17,
+      "loads_as": "bool False",
+      "severity": "medium"
+    }
+  ],
+  "path": "examples/fixtures/norway.yaml",
+  "risk": 100,
+  "security": {
+    "injection_policy": "YAML text is untrusted data; instruction-shaped content is flagged as data (YP-020) and never followed",
+    "masking_policy": "credential-shaped values are masked in every report surface",
+    "read_only": "the input file is never modified by this tool"
+  },
+  "sha12": "19ed2a6747f8",
+  "stats": {
+    "anchors": 0,
+    "bom": false,
+    "content_lines": 14,
+    "control_bytes": 0,
+    "covered_lines": 14,
+    "crlf": false,
+    "documents": 1,
+    "lines": 17,
+    "nodes": 31,
+    "scalars": 29
+  },
+  "tool": "yamlproof",
+  "verdict": "CAUTION",
+  "version": "1.0.0"
+}
